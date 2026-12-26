@@ -6,6 +6,7 @@ JOYSTICK                    AXIS=X                      FUNCTION=TURN
 JOYSTICK                    AXIS=RY                     FUNCTION=ANALOG_THROTTLE
 JOYSTICK                    AXIS=Y                      FUNCTION=PITCH_UP           AXIS_RANGE=NEGATIVE
 JOYSTICK                    AXIS=Y                      FUNCTION=PITCH_DOWN         AXIS_RANGE=POSITIVE
+JOYSTICK                    AXIS=Y                      FLIP_AXIS
 JOYSTICK                    BUTTON=7                    FUNCTION=PITCH_DOWN
 JOYSTICK                    BUTTON=2                    FUNCTION=BOOST
 JOYSTICK                    BUTTON=3                    FUNCTION=BRAKE
