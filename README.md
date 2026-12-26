@@ -3,6 +3,13 @@
 Fixes and controller configs for the GOG/1999 PC release of Star Wars
 Episode I Racer.
 
+## Download
+
+[Download the latest release](https://github.com/b-hayes/StarWarsEpisodeOneRacerFixes/releases/latest)
+
+Extract the `SWE1Racer-Fix` folder's contents next to `SWEP1RCR.EXE` in your
+game folder, then run `setup.bat`.
+
 ## Contents
 
 - `dinput.dll` - crash fix. The game crashes on launch when a controller is
