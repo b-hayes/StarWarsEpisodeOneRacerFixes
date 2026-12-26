@@ -16,6 +16,12 @@ game folder, then run `setup.bat`.
   connected (DirectInput 1-7 device enumeration bug). This is the dinputto8
   wrapper, which translates the old DirectInput calls to DirectInput 8 and
   stops the crash. Drop it next to the game exe.
+- `ddraw_4k.dll` - 4K fix. The game only remembers 64 display modes, and modern
+  systems report more than that, so 4K never makes the list. This hides the
+  modes the game does not use. `setup.bat` installs it as `ddraw.dll` and keeps
+  the game's own file as `ddraw_orig.dll`. If Steam's "verify files" puts the
+  original back, run `setup.bat` again. Source and build command are in
+  `ddraw-fix/`.
 - `config1_control.map` / `config2_control.map` - the two controller schemes
   below.
 - `setup.bat` - "Brad's Fix for SWE1 Racer". Copy it next to the game exe and
@@ -24,7 +30,7 @@ game folder, then run `setup.bat`.
 
 ## Controller schemes (DualSense / standard gamepad)
 
-### Config 1 (default)
+### Config 1
 
 - Left stick: steer (horizontal) + pitch (vertical)
 - Left trigger: pitch down (analog - ease off to level out)

@@ -8,6 +8,12 @@ JOYSTICK                    AXIS=Y                      FUNCTION=PITCH_UP       
 JOYSTICK                    AXIS=Y                      FUNCTION=PITCH_DOWN         AXIS_RANGE=POSITIVE
 JOYSTICK                    AXIS=Y                      FLIP_AXIS
 JOYSTICK                    AXIS=RX                     FUNCTION=PITCH_DOWN
+JOYSTICK                    AXIS=RZ                     FUNCTION=PITCH_UP           AXIS_RANGE=NEGATIVE
+JOYSTICK                    AXIS=RZ                     FUNCTION=PITCH_DOWN         AXIS_RANGE=POSITIVE
+JOYSTICK                    AXIS=RZ                     FLIP_AXIS
+JOYSTICK                    AXIS=Z                      FUNCTION=ROLL_LEFT          AXIS_RANGE=NEGATIVE
+JOYSTICK                    AXIS=Z                      FUNCTION=ROLL_RIGHT         AXIS_RANGE=POSITIVE
+JOYSTICK                    AXIS=Z                      FLIP_AXIS
 JOYSTICK                    BUTTON=2                    FUNCTION=BOOST
 JOYSTICK                    BUTTON=3                    FUNCTION=BRAKE
 JOYSTICK                    BUTTON=4                    FUNCTION=REPAIR
