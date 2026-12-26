@@ -83,12 +83,25 @@ modes.
 - Steam launch option, so Play opens the menu:
   `"<game folder>\setup.bat" %command%`
 
+## Result
+
+Tested on a second PC (4K display, GTX 1660 Ti, Steam copy).
+
+- Without the fix: 64 modes stored, 4K missing, and the game fell back to
+  640x480 8bpp. It did not crash on this PC.
+- With the fix: 25 modes stored, all 16bpp, and the game ran at 3840x2160 16bpp
+  (read from its memory). It got through the menus and into a race with no
+  crash, including with a controller connected.
+- `setup.bat` quit at startup in the default Steam folder, because an unquoted
+  path containing `(x86)` closed an `if` block. Fixed.
+- Not retested on the PC that crashed.
+
 ## Before merging
 
-- [ ] Steam copy launches repeatedly at 4K with no crash
+- [x] Steam copy launches repeatedly at 4K with no crash
 - [ ] 4K is listed in the display settings window
 - [ ] GOG copy still runs at 4K
-- [ ] `setup.bat` installs the DLL
+- [x] `setup.bat` installs the DLL
 - [ ] Config 1 right stick tested, then added to the README and `setup.bat` menu
 - [ ] Release v1.0 offers 4K without this fix, so publish a new release
 - [ ] Delete this file

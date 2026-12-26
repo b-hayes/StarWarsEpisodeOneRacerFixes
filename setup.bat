@@ -31,7 +31,7 @@ set "EXE=%~dp0SWEP1RCR.EXE"
 if not exist "%EXE%" (
   echo.
   echo ERROR: SWEP1RCR.EXE not found in this folder:
-  echo   %~dp0
+  echo   "%~dp0"
   echo.
   echo Copy setup.bat, dinput.dll and both config .map files into the
   echo game folder ^(next to SWEP1RCR.EXE^) and run setup.bat there.
@@ -79,6 +79,11 @@ if exist "%~dp0dinput.dll" (
   echo   Make sure you copied dinput.dll from the zip into this folder.
 )
 
+echo.
+echo ============================================================
+echo   4K FIX (ddraw.dll)
+echo ============================================================
+call :install4k
 echo.
 echo ============================================================
 echo   STEP 2: CONTROLLER CONFIG (gamepad bindings)
@@ -215,6 +220,31 @@ echo.
 pause
 exit /b
 
+REM ------------------------------------------------------------
+REM Keeps the game's own ddraw.dll as ddraw_orig.dll and puts the fix in front.
+REM The fix contains the text "ddraw_orig.dll", which is how it is recognised, so
+REM re-running this, or Steam restoring the original, is safe.
+:install4k
+if not exist "%~dp0ddraw_4k.dll" (
+  echo   SKIPPED: ddraw_4k.dll not found next to this script.
+  exit /b 1
+)
+if not exist "%~dp0ddraw.dll" (
+  echo   SKIPPED: the game's own ddraw.dll was not found.
+  exit /b 1
+)
+findstr /m /c:"ddraw_orig.dll" "%~dp0ddraw.dll" >nul
+if errorlevel 1 (
+  copy /y "%~dp0ddraw.dll" "%~dp0ddraw_orig.dll" >nul || goto :install4kfailed
+)
+if not exist "%~dp0ddraw_orig.dll" goto :install4kfailed
+copy /y "%~dp0ddraw_4k.dll" "%~dp0ddraw.dll" >nul || goto :install4kfailed
+echo   Installed. The game's own file is kept as ddraw_orig.dll.
+exit /b 0
+:install4kfailed
+echo   ERROR: could not install the 4K fix. Close the game and try again.
+echo   If ddraw_orig.dll is missing, verify the game files first.
+exit /b 1
 REM ------------------------------------------------------------
 :getdword
 set "_v="
