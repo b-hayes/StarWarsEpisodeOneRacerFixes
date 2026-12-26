@@ -13,9 +13,11 @@ game folder, then run `setup.bat`.
 ## Contents
 
 - `dinput.dll` - crash fix. The game crashes on launch when a controller is
-  connected (DirectInput 1-7 device enumeration bug). This is the dinputto8
-  wrapper, which translates the old DirectInput calls to DirectInput 8 and
-  stops the crash. Drop it next to the game exe.
+  connected (DirectInput 1-7 device enumeration bug). It translates the
+  old DirectInput calls to DirectInput 8, which stops the crash. Drop it next to
+  the game exe. This is
+  [dinputto8 v1.2.130.0](https://github.com/elishacloud/dinputto8/releases/tag/v1.2.130.0)
+  by Elisha Riedlinger, unmodified.
 - `ddraw_4k.dll` - 4K fix. The game only remembers 64 display modes, and modern
   systems report more than that, so 4K never makes the list. This hides the
   modes the game does not use. `setup.bat` installs it as `ddraw.dll` and keeps
