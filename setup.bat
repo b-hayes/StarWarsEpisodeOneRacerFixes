@@ -8,8 +8,8 @@ REM  and sets resolution / fullscreen / flicker fix / compat.
 REM
 REM  HOW TO USE:
 REM    1. Copy ALL files from this zip (setup.bat, dinput.dll,
-REM       ideal_control.map) into your game folder, next to
-REM       SWEP1RCR.EXE.
+REM       config1_control.map, config2_control.map) into your game
+REM       folder, next to SWEP1RCR.EXE.
 REM    2. Run setup.bat (it will ask for admin).
 REM ============================================================
 
@@ -63,16 +63,35 @@ echo.
 echo ============================================================
 echo   STEP 2: CONTROLLER CONFIG (gamepad bindings)
 echo ============================================================
-if exist "%~dp0ideal_control.map" (
+echo   Choose a controller scheme:
+echo.
+echo     [1] CONFIG 1 (default)
+echo         Left stick : steer + pitch
+echo         Left trig  : pitch down (analog, ease off to level out)
+echo         Right trig : throttle
+echo         Boost      : face button
+echo.
+echo     [2] CONFIG 2
+echo         Left stick : steer only
+echo         Right stick: pitch + roll
+echo         Left trig  : boost
+echo         Right trig : throttle
+echo.
+choice /c 12 /n /m "   Select config [1-2]: "
+set "C=%errorlevel%"
+if "%C%"=="1" set "MAP=config1_control.map"
+if "%C%"=="2" set "MAP=config2_control.map"
+
+if exist "%~dp0!MAP!" (
   set "CFGDIR=%~dp0data\config\current"
   if not exist "!CFGDIR!" mkdir "!CFGDIR!" >nul 2>&1
   if exist "!CFGDIR!\current_control.map" copy /y "!CFGDIR!\current_control.map" "!CFGDIR!\current_control.map.bak" >nul
-  copy /y "%~dp0ideal_control.map" "!CFGDIR!\current_control.map" >nul
-  echo   Installed gamepad bindings to:
+  copy /y "%~dp0!MAP!" "!CFGDIR!\current_control.map" >nul
+  echo   Installed Config %C% bindings to:
   echo   !CFGDIR!\current_control.map
   echo   ^(any previous config saved as current_control.map.bak^)
 ) else (
-  echo   SKIPPED: ideal_control.map not found next to this script.
+  echo   SKIPPED: !MAP! not found next to this script.
 )
 
 REM --- Locate the game's registry key (64-bit path first) ---
@@ -142,10 +161,10 @@ if "%RR%"=="4" set "HZ=165"
 if "%RR%"=="5" set "HZ=240"
 
 echo.
-echo   Applying !W! x !H! @ !HZ!Hz (fullscreen, flicker fix on)...
+echo   Applying !W! x !H! @ !HZ!Hz (windowed, flicker fix on)...
 reg add "%KEY%" /v "Display Width"  /t REG_DWORD /d !W! /f >nul
 reg add "%KEY%" /v "Display Height" /t REG_DWORD /d !H! /f >nul
-reg add "%KEY%" /v "FullScreen"     /t REG_DWORD /d 1  /f >nul
+reg add "%KEY%" /v "FullScreen"     /t REG_DWORD /d 0  /f >nul
 reg add "%KEY%" /v "Fix Flicker"    /t REG_DWORD /d 1  /f >nul
 reg add "HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers" /v "%EXE%" /t REG_SZ /d "~ DISABLEDXMAXIMIZEDWINDOWEDMODE HIGHDPIAWARE WIN7RTM DWM8And16BitMitigation DISABLETHEMES DISABLEDWM" /f >nul
 
@@ -155,11 +174,11 @@ echo   ALL DONE
 echo ============================================================
 echo   - Controller crash fix (dinput.dll): in place
 echo   - Gamepad bindings: installed
-echo   - Resolution: !W! x !H!, fullscreen, flicker fix on
+echo   - Resolution: !W! x !H!, windowed, flicker fix on
 echo   - Compatibility flags: set
 echo.
 echo   REFRESH RATE: the game has no refresh setting of its own.
-echo   In fullscreen it uses your Windows desktop refresh rate.
+echo   It follows your Windows desktop refresh rate.
 echo   To run at !HZ!Hz, set your monitor to !HZ!Hz in:
 echo   Settings ^> System ^> Display ^> Advanced display.
 echo.

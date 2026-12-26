@@ -1,6 +1,7 @@
 # Star Wars Episode I Racer - Fixes
 
-Fixes and config for the GOG/1999 PC release of Star Wars Episode I Racer.
+Fixes and controller configs for the GOG/1999 PC release of Star Wars
+Episode I Racer.
 
 ## Contents
 
@@ -8,54 +9,58 @@ Fixes and config for the GOG/1999 PC release of Star Wars Episode I Racer.
   connected (DirectInput 1-7 device enumeration bug). This is the dinputto8
   wrapper, which translates the old DirectInput calls to DirectInput 8 and
   stops the crash. Drop it next to the game exe.
-- `ideal_control.map` - the controller bindings described below.
+- `config1_control.map` / `config2_control.map` - the two controller schemes
+  below.
 - `setup.bat` - "Brad's Fix for SWE1 Racer". Copy it next to the game exe and
-  run it. It installs the crash-fix dll, applies the controller config, shows
-  current settings, and lets you pick resolution and refresh rate.
+  run it. It confirms the crash-fix dll, lets you pick a controller config,
+  shows current settings, and lets you set resolution and compatibility flags.
 
-## Controller layout (DualSense / standard gamepad)
+## Controller schemes (DualSense / standard gamepad)
 
-- Left stick: turn (horizontal) + pitch (vertical)
-- Left trigger: pitch down
+### Config 1 (default)
+
+- Left stick: steer (horizontal) + pitch (vertical)
+- Left trigger: pitch down (analog - ease off to level out)
 - Right trigger: throttle
-- Face button (2): boost
-- Also: brake, repair, slide, roll L/R, taunt (hat left), camera (hat up),
-  look back (hat down)
+- Face button: boost
+- Also: brake, repair, slide, roll L/R, taunt, camera, look back
 
-### Why left trigger is pitch down
+### Config 2
 
-To reach boost you must first fill the thrust meter to its second (red) stage.
-That only happens while holding Throttle AND Pitch Down together. Putting pitch
-down on the left trigger lets you hold both triggers to charge the meter while
-keeping your thumbs free to steer (left stick) and tap boost. So the nose can
-be locked down for the charge without giving up turning or boost.
+- Left stick: steer only
+- Right stick: pitch (vertical) + roll (horizontal)
+- Left trigger: boost
+- Right trigger: throttle
+- Also: brake, repair, slide, taunt, camera, look back
 
-### Pitch axis split (POSITIVE / NEGATIVE)
+## Config notes
 
-Pitch on the left stick is bound as two directional half-axis binds, not one
-flat axis:
+### Axis splits (POSITIVE / NEGATIVE)
+
+Pitch and roll on a stick are bound as two directional half-axis binds, not one
+flat axis, e.g.:
 
     AXIS=Y FUNCTION=PITCH_UP   AXIS_RANGE=NEGATIVE
     AXIS=Y FUNCTION=PITCH_DOWN AXIS_RANGE=POSITIVE
 
-A flat `FUNCTION=PITCH` axis always reports a value (center = 0), and that
-value is authoritative, so it overrides the left-trigger pitch-down. Splitting
-the axis means center = nothing, so the stick and the trigger can both drive
-pitch without fighting. Swap POSITIVE/NEGATIVE if up/down feels reversed.
+A flat `FUNCTION=PITCH` axis always reports a value (center = 0) and that value
+is authoritative, so it overrides any other input mapped to the same function
+(like a trigger). Splitting the axis means center = nothing, so a stick and a
+trigger can both drive pitch without fighting. To invert a stick axis, add a
+`FLIP_AXIS` line for that axis (swapping POSITIVE/NEGATIVE does not invert it;
+the engine fixes each function's direction).
 
 ### Deadzone (0.25)
 
-The left stick does both turn (X) and pitch (Y), so steering hard diagonally
-bleeds a little pitch in. The deadzone is raised to 0.25 (from the default
-0.15) so small Y movement during a turn is ignored. This lets you hold full
-turning speed with the nose locked down (via the trigger) without the stick
-adding stray pitch. The game only supports one global joystick deadzone, so it
-applies to both axes.
+In Config 1 the left stick does both steer and pitch, so hard diagonal steering
+can bleed in some pitch. The deadzone is raised to 0.25 (default is 0.15) to
+ignore small off-axis movement. The game only supports one global joystick
+deadzone, so it applies to both axes.
 
 ## Manual install (without setup.bat)
 
 1. Copy `dinput.dll` next to the game exe.
-2. Copy `ideal_control.map` to
+2. Copy `config1_control.map` (or `config2_control.map`) to
    `data\config\current\current_control.map`.
 
 Note: the game rewrites `current_control.map` on launch (strips trailing
