@@ -71,3 +71,14 @@ In Config 1 the left stick does both steer and pitch, so hard diagonal steering
 can bleed in some pitch. The deadzone is raised to 0.25 (default is 0.15) to
 ignore small off-axis movement. The game only supports one global joystick
 deadzone, so it applies to both axes.
+
+## Steam
+
+To open the setup menu when you press Play, right-click the game in Steam >
+Properties > General > Launch Options, and enter:
+
+```
+"<game folder>\setup.bat" %command%
+```
+
+Replace `<game folder>` with the full path to your game folder.
