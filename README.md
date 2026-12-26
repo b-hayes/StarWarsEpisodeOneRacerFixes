@@ -30,6 +30,28 @@ down on the left trigger lets you hold both triggers to charge the meter while
 keeping your thumbs free to steer (left stick) and tap boost. So the nose can
 be locked down for the charge without giving up turning or boost.
 
+### Pitch axis split (POSITIVE / NEGATIVE)
+
+Pitch on the left stick is bound as two directional half-axis binds, not one
+flat axis:
+
+    AXIS=Y FUNCTION=PITCH_UP   AXIS_RANGE=NEGATIVE
+    AXIS=Y FUNCTION=PITCH_DOWN AXIS_RANGE=POSITIVE
+
+A flat `FUNCTION=PITCH` axis always reports a value (center = 0), and that
+value is authoritative, so it overrides the left-trigger pitch-down. Splitting
+the axis means center = nothing, so the stick and the trigger can both drive
+pitch without fighting. Swap POSITIVE/NEGATIVE if up/down feels reversed.
+
+### Deadzone (0.25)
+
+The left stick does both turn (X) and pitch (Y), so steering hard diagonally
+bleeds a little pitch in. The deadzone is raised to 0.25 (from the default
+0.15) so small Y movement during a turn is ignored. This lets you hold full
+turning speed with the nose locked down (via the trigger) without the stick
+adding stray pitch. The game only supports one global joystick deadzone, so it
+applies to both axes.
+
 ## Manual install (without setup.bat)
 
 1. Copy `dinput.dll` next to the game exe.

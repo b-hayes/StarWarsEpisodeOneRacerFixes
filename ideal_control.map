@@ -4,7 +4,8 @@
 
 JOYSTICK                    AXIS=X                      FUNCTION=TURN
 JOYSTICK                    AXIS=RY                     FUNCTION=ANALOG_THROTTLE
-JOYSTICK                    AXIS=Y                      FUNCTION=PITCH
+JOYSTICK                    AXIS=Y                      FUNCTION=PITCH_UP           AXIS_RANGE=NEGATIVE
+JOYSTICK                    AXIS=Y                      FUNCTION=PITCH_DOWN         AXIS_RANGE=POSITIVE
 JOYSTICK                    BUTTON=7                    FUNCTION=PITCH_DOWN
 JOYSTICK                    BUTTON=2                    FUNCTION=BOOST
 JOYSTICK                    BUTTON=3                    FUNCTION=BRAKE
@@ -16,7 +17,7 @@ JOYSTICK                    BUTTON=HAT_LEFT             FUNCTION=SPECIAL
 JOYSTICK                    BUTTON=HAT_UP               FUNCTION=CAMERA_CYCLE
 JOYSTICK                    BUTTON=HAT_DOWN             FUNCTION=LOOK_BACK
 
-JOYSTICK                    DEADZONE=0.15
+JOYSTICK                    DEADZONE=0.25
 JOYSTICK                    ENABLED=TRUE
 
 
