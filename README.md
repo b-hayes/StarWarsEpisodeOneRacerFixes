@@ -63,12 +63,3 @@ In Config 1 the left stick does both steer and pitch, so hard diagonal steering
 can bleed in some pitch. The deadzone is raised to 0.25 (default is 0.15) to
 ignore small off-axis movement. The game only supports one global joystick
 deadzone, so it applies to both axes.
-
-## Manual install (without setup.bat)
-
-1. Copy `dinput.dll` next to the game exe.
-2. Copy `config1_control.map` (or `config2_control.map`) to
-   `data\config\current\current_control.map`.
-
-Note: the game rewrites `current_control.map` on launch (strips trailing
-whitespace), which is normal.
