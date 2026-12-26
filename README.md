@@ -24,7 +24,7 @@ game folder, then run `setup.bat`.
 
 ## Controller schemes (DualSense / standard gamepad)
 
-### Config 1 (default)
+### Config 1
 
 - Left stick: steer (horizontal) + pitch (vertical)
 - Left trigger: pitch down (analog - ease off to level out)
