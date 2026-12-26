@@ -1,0 +1,70 @@
+
+
+####### JOYSTICK MAPPINGS
+
+JOYSTICK                    AXIS=X                      FUNCTION=TURN
+JOYSTICK                    AXIS=RY                     FUNCTION=ANALOG_THROTTLE
+JOYSTICK                    AXIS=RZ                     FUNCTION=PITCH_UP           AXIS_RANGE=NEGATIVE
+JOYSTICK                    AXIS=RZ                     FUNCTION=PITCH_DOWN         AXIS_RANGE=POSITIVE
+JOYSTICK                    AXIS=RZ                     FLIP_AXIS
+JOYSTICK                    AXIS=Z                      FUNCTION=ROLL_LEFT          AXIS_RANGE=NEGATIVE
+JOYSTICK                    AXIS=Z                      FUNCTION=ROLL_RIGHT         AXIS_RANGE=POSITIVE
+JOYSTICK                    AXIS=Z                      FLIP_AXIS
+JOYSTICK                    BUTTON=7                    FUNCTION=BOOST
+JOYSTICK                    BUTTON=3                    FUNCTION=BRAKE
+JOYSTICK                    BUTTON=4                    FUNCTION=REPAIR
+JOYSTICK                    BUTTON=1                    FUNCTION=SLIDE
+JOYSTICK                    BUTTON=HAT_LEFT             FUNCTION=SPECIAL
+JOYSTICK                    BUTTON=HAT_UP               FUNCTION=CAMERA_CYCLE
+JOYSTICK                    BUTTON=HAT_DOWN             FUNCTION=LOOK_BACK
+
+JOYSTICK                    DEADZONE=0.25
+JOYSTICK                    ENABLED=TRUE
+
+
+####### MOUSE MAPPINGS
+
+MOUSE                       BUTTON=4                    FUNCTION=LOOK_BACK
+MOUSE                       BUTTON=2                    FUNCTION=BRAKE
+MOUSE                       BUTTON=1                    FUNCTION=THRUST
+MOUSE                       BUTTON=3                    FUNCTION=SLIDE
+MOUSE                       AXIS=X                      FUNCTION=TURN
+MOUSE                       AXIS=Y                      FUNCTION=PITCH
+MOUSE                       AXIS=Z                      FUNCTION=ANALOG_THROTTLE
+
+MOUSE                       AXIS=Y                      FLIP_AXIS
+MOUSE                       ENABLED=FALSE
+
+
+####### KEYBOARD MAPPINGS
+
+KEYBOARD                    KEY=~                       FUNCTION=CAMERA_CYCLE
+KEYBOARD                    KEY=LEFT_CTRL               FUNCTION=CAMERA_CYCLE
+KEYBOARD                    KEY=TAB                     FUNCTION=LOOK_BACK
+KEYBOARD                    KEY=Q                       FUNCTION=LOOK_BACK
+KEYBOARD                    KEY=S                       FUNCTION=BRAKE
+KEYBOARD                    KEY=W                       FUNCTION=THRUST
+KEYBOARD                    KEY=ENTER                   FUNCTION=THRUST
+KEYBOARD                    KEY=LEFT_SHIFT              FUNCTION=BOOST
+KEYBOARD                    KEY=SPACE                   FUNCTION=SLIDE
+KEYBOARD                    KEY=A                       FUNCTION=ROLL_LEFT
+KEYBOARD                    KEY=D                       FUNCTION=ROLL_RIGHT
+KEYBOARD                    KEY=RIGHT_CTRL              FUNCTION=SPECIAL
+KEYBOARD                    KEY=E                       FUNCTION=SPECIAL
+KEYBOARD                    KEY=R                       FUNCTION=REPAIR
+KEYBOARD                    KEY=LEFT_ARROW              FUNCTION=TURN_LEFT
+KEYBOARD                    KEY=J                       FUNCTION=TURN_LEFT
+KEYBOARD                    KEY=NUMPAD_4                FUNCTION=TURN_LEFT
+KEYBOARD                    KEY=RIGHT_ARROW             FUNCTION=TURN_RIGHT
+KEYBOARD                    KEY=L                       FUNCTION=TURN_RIGHT
+KEYBOARD                    KEY=NUMPAD_6                FUNCTION=TURN_RIGHT
+KEYBOARD                    KEY=DOWN_ARROW              FUNCTION=PITCH_UP
+KEYBOARD                    KEY=K                       FUNCTION=PITCH_UP
+KEYBOARD                    KEY=NUMPAD_2                FUNCTION=PITCH_UP
+KEYBOARD                    KEY=UP_ARROW                FUNCTION=PITCH_DOWN
+KEYBOARD                    KEY=I                       FUNCTION=PITCH_DOWN
+KEYBOARD                    KEY=NUMPAD_8                FUNCTION=PITCH_DOWN
+
+KEYBOARD                    ENABLED=TRUE
+
+end.
