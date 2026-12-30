@@ -1,2 +1,4 @@
 *.bak
 Thumbs.db
+*.env
+!*.env.example
